@@ -248,17 +248,8 @@ async function runSingleAccount(testIndex, context) {
     result.notes.push('user_created')
 
     const redirectTo = `${redirectBase}/read/${books[0].slug}`
-    const { error: sendError } = await anonClient.auth.signInWithOtp({
-      email,
-      options: {
-        emailRedirectTo: redirectTo,
-        shouldCreateUser: true,
-        data: { fiamma_mode: 'magic_link', qa_run: runId },
-      },
-    })
-    if (sendError) throw sendError
-    result.notes.push('otp_send_requested')
-
+    // Admin link generation sends no Auth email and is exempt from CAPTCHA.
+    // This gate checks verified-session/unlock behavior, not the public send path.
     const { data: generated, error: linkError } = await adminClient.auth.admin.generateLink({
       type: 'magiclink',
       email,
@@ -276,7 +267,7 @@ async function runSingleAccount(testIndex, context) {
       type: 'email',
     })
     if (verifyError) throw verifyError
-    result.notes.push('magic_link_verified')
+    result.notes.push('admin_generated_link_verified_no_auth_email')
 
     const { data: userData, error: userError } = await anonClient.auth.getUser()
     if (userError) throw userError

@@ -271,7 +271,7 @@ export async function getChaptersByBookId(bookId: string): Promise<FiammaChapter
   }
 }
 
-export async function sendReaderAccess(email: string, slug: string, mode: ReaderMode): Promise<void> {
+export async function sendReaderAccess(email: string, slug: string, mode: ReaderMode, captchaToken?: string): Promise<void> {
   if (!supabase) return
 
   const normalizedEmail = email.trim().toLowerCase()
@@ -286,6 +286,7 @@ export async function sendReaderAccess(email: string, slug: string, mode: Reader
     email: normalizedEmail,
     options: {
       emailRedirectTo: redirectUrl,
+      ...(captchaToken ? { captchaToken } : {}),
       shouldCreateUser: true,
       data: {
         fiamma_mode: mode,

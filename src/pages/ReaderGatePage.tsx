@@ -153,8 +153,8 @@ export function ReaderGatePage() {
     }
   }, [book, processSession, waitForSession])
 
-  const handleSendLink = async (email: string) => {
-    await sendReaderAccess(email, slug, 'magic_link')
+  const handleSendLink = async (email: string, captchaToken?: string) => {
+    await sendReaderAccess(email, slug, 'magic_link', captchaToken)
   }
 
   const handleVerifyOtp = async (email: string, otp: string) => {
