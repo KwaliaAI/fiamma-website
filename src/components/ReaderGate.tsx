@@ -1,14 +1,17 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { captchaReloadMessage, isCaptchaError, useTurnstile } from '@/lib/useTurnstile'
 import type { FormEvent } from 'react'
 import { complimentaryReaderMessage } from '@/lib/readerPolicy'
 
 type ReaderGateProps = {
   title: string
-  onSendLink: (email: string) => Promise<void>
+  onSendLink: (email: string, captchaToken?: string) => Promise<void>
   onVerifyOtp: (email: string, otp: string) => Promise<void>
 }
 
 export function ReaderGate({ title, onSendLink, onVerifyOtp }: ReaderGateProps) {
+  const captcha = useTurnstile()
+  const busy = useRef(false)
   const [email, setEmail] = useState('')
   const [otp, setOtp] = useState('')
   const [mode, setMode] = useState<'magic' | 'otp'>('magic')
@@ -17,6 +20,7 @@ export function ReaderGate({ title, onSendLink, onVerifyOtp }: ReaderGateProps) 
   const [error, setError] = useState<string | null>(null)
 
   const formatSendError = (caught: unknown): string => {
+    if (isCaptchaError(caught)) return captchaReloadMessage
     if (caught && typeof caught === 'object') {
       const status = 'status' in caught ? Number(caught.status) : null
       const code = 'code' in caught ? String(caught.code) : ''
@@ -30,23 +34,27 @@ export function ReaderGate({ title, onSendLink, onVerifyOtp }: ReaderGateProps) 
 
   const handleSend = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (!email.trim()) return
+    if (!email.trim() || busy.current || !captcha.ready) return
+    busy.current = true
 
     setSubmitting(true)
     setError(null)
     try {
-      await onSendLink(email.trim().toLowerCase())
+      await onSendLink(email.trim().toLowerCase(), captcha.takeToken())
       setLinkSent(true)
     } catch (caught) {
       setError(formatSendError(caught))
     } finally {
+      busy.current = false
+      captcha.reset()
       setSubmitting(false)
     }
   }
 
   const handleVerify = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (!email.trim() || !otp.trim()) return
+    if (!email.trim() || !otp.trim() || busy.current) return
+    busy.current = true
 
     setSubmitting(true)
     setError(null)
@@ -55,6 +63,7 @@ export function ReaderGate({ title, onSendLink, onVerifyOtp }: ReaderGateProps) 
     } catch {
       setError('That code did not work. Request a new one and retry.')
     } finally {
+      busy.current = false
       setSubmitting(false)
     }
   }
@@ -73,9 +82,11 @@ export function ReaderGate({ title, onSendLink, onVerifyOtp }: ReaderGateProps) 
         <p className="text-center text-xs text-gray-400">
           We’ll email your reading link, add your reader profile, and keep your place for next time.
         </p>
+        <div ref={captcha.containerRef} />
+        {captcha.error ? <p role="alert" className="text-sm text-red-600">{captcha.error}</p> : null}
         <button
           type="submit"
-          disabled={submitting}
+          disabled={submitting || !captcha.ready}
           className="w-full rounded-full bg-fiamma-coral px-6 py-3 font-semibold text-white transition-colors hover:bg-fiamma-dark disabled:opacity-70"
         >
           {submitting ? 'Sending...' : `Send reading link for ${title}`}
