@@ -31,7 +31,7 @@ async function loadVisibleTitleIds() {
   for (const block of objects) {
     const titleMatch = block.match(/title_id:\s*['"]([^'"]+)['"]/)
     const visibleMatch = block.match(/visible:\s*(true|false)/)
-    if (titleMatch && visibleMatch && visibleMatch[1] === 'true') {
+    if (titleMatch && visibleMatch && visibleMatch[1] === 'true' && !/reader_available:\s*false/.test(block)) {
       visibleIds.push(titleMatch[1])
     }
   }

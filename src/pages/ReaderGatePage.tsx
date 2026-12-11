@@ -126,8 +126,14 @@ export function ReaderGatePage() {
   )
 
   useEffect(() => {
-    getBookBySlug(slug).then(setBook)
-  }, [slug])
+    getBookBySlug(slug).then((resolvedBook) => {
+      if (resolvedBook?.reader_available === false) {
+        navigate(`/books/${resolvedBook.slug}`, { replace: true })
+        return
+      }
+      setBook(resolvedBook)
+    })
+  }, [navigate, slug])
 
   useEffect(() => {
     if (!book) return

@@ -27,7 +27,7 @@ async function loadVisibleBooks() {
     const titleMatch = block.match(/title_id:\s*['"]([^'"]+)['"]/)
     const slugMatch = block.match(/slug:\s*['"]([^'"]+)['"]/)
     const visibleMatch = block.match(/visible:\s*(true|false)/)
-    if (titleMatch && slugMatch && visibleMatch?.[1] === 'true') {
+    if (titleMatch && slugMatch && visibleMatch?.[1] === 'true' && !/reader_available:\s*false/.test(block)) {
       visibleBooks.push({ title_id: titleMatch[1], slug: slugMatch[1] })
     }
   }

@@ -5,6 +5,7 @@ import { getHeteronymProfileByName, matchesHeteronymName } from '@/lib/heteronym
 import { complimentaryReaderSummary } from '@/lib/readerPolicy'
 import { supabase } from '@/lib/supabase'
 import type { FiammaBook } from '@/types/fiamma'
+import retailData from '@/data/retail.json'
 
 export function BookPage() {
   const { slug = '' } = useParams()
@@ -75,6 +76,13 @@ export function BookPage() {
     return allBooks.filter((candidate) => matchesHeteronymName(candidate.heteronym, book.heteronym) && candidate.slug !== book.slug)
   }, [allBooks, book])
   const authorProfile = useMemo(() => getHeteronymProfileByName(book?.heteronym), [book?.heteronym])
+  const retail = book ? (retailData as Record<string, {
+    links: Array<{ label: string; url: string }>
+    ebook_release_date: string | null
+    offer: { GBP: number; EUR: number; USD: number }
+    offer_start: string
+    offer_end: string
+  }>)[book.title_id] : undefined
 
   if (!book) {
     return (
@@ -103,6 +111,7 @@ export function BookPage() {
           <p className="mb-6 text-lg text-gray-600">by {book.heteronym}</p>
           <p className="mb-8 whitespace-pre-line text-gray-700">{book.blurb_300 ?? book.blurb_short ?? 'Coming soon.'}</p>
 
+          {book.reader_available !== false ? <>
           <p className="mb-4 text-sm text-gray-500">
             {complimentaryReaderSummary()}
           </p>
@@ -140,9 +149,18 @@ export function BookPage() {
             </p>
           ) : null}
 
+          </> : null}
+
+          {retail?.ebook_release_date ? (
+            <p className="mb-6 font-semibold text-fiamma-coral">Ebook release: {new Date(`${retail.ebook_release_date}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</p>
+          ) : null}
+
           <section className="mb-10">
             <h2 className="mb-4 font-display text-3xl font-bold">Own it</h2>
             <div className="flex flex-wrap gap-3">
+              {retail?.links.map((link) => (
+                <a key={link.url} href={link.url} target="_blank" rel="noreferrer" className="rounded-full bg-fiamma-coral px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-fiamma-dark">{retail.ebook_release_date && new Date().toISOString().slice(0, 10) >= retail.ebook_release_date ? link.label.replace(" preorder", "") : link.label}</a>
+              ))}
               {book.buy_url_amazon ? (
                 <a
                   href={book.buy_url_amazon}
@@ -153,7 +171,7 @@ export function BookPage() {
                   Amazon PB
                 </a>
               ) : null}
-              {book.buy_url_ebook ? (
+              {book.buy_url_ebook && !retail?.links.some((link) => link.url === book.buy_url_ebook) ? (
                 <a
                   href={book.buy_url_ebook}
                   target="_blank"
@@ -174,6 +192,11 @@ export function BookPage() {
                 </a>
               ) : null}
             </div>
+            {retail && new Date().toISOString().slice(0, 10) <= retail.offer_end ? (
+              <p className="mt-4 text-sm text-gray-600">
+                Scheduled ebook offer: £{retail.offer.GBP.toFixed(2)} / €{retail.offer.EUR.toFixed(2)} / ${retail.offer.USD.toFixed(2)}. {retail.offer_start}–{retail.offer_end}. Check the store for its current local price.
+              </p>
+            ) : null}
           </section>
 
           <section>

@@ -10,7 +10,8 @@ type BookCardProps = {
 }
 
 export function BookCard({ book, ctaLabel = 'Start reading', ctaHref, progressLabel = null }: BookCardProps) {
-  const resolvedCtaHref = ctaHref ?? `/read/${book.slug}`
+  const retailOnly = book.reader_available === false
+  const resolvedCtaHref = retailOnly ? `/books/${book.slug}` : ctaHref ?? `/read/${book.slug}`
   const imprint = getBookImprint(book)
 
   return (
@@ -41,7 +42,7 @@ export function BookCard({ book, ctaLabel = 'Start reading', ctaHref, progressLa
             to={resolvedCtaHref}
             className="rounded-full bg-fiamma-coral px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-fiamma-dark"
           >
-            {ctaLabel}
+            {retailOnly ? 'View editions' : ctaLabel}
           </Link>
         </div>
       </div>
