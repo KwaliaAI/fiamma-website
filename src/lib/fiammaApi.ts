@@ -134,6 +134,8 @@ function mergeVisibleBookSources(remoteBooks: FiammaBook[]): FiammaBook[] {
 }
 
 function withBookNormalizations(book: FiammaBook): FiammaBook {
+  const localBook = localFiammaBooks.find((candidate) => candidate.title_id === book.title_id)
+  if (localBook?.reader_available === false) book = { ...book, reader_available: false }
   const normalizedHeteronym = normalizeHeteronymName(book.heteronym)
   const normalizedBook =
     normalizedHeteronym === book.heteronym ? book : { ...book, heteronym: normalizedHeteronym }

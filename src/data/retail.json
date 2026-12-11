@@ -1,0 +1,230 @@
+{
+  "akm-001-terms-and-conditions": {
+    "links": [
+      {
+        "label": "Kindle",
+        "url": "https://www.amazon.com/dp/B0HVMDZ53W"
+      }
+    ],
+    "ebook_release_date": null,
+    "offer": {
+      "EUR": 0.99,
+      "GBP": 0.99,
+      "USD": 0.99
+    },
+    "offer_start": "2026-12-11",
+    "offer_end": "2027-01-03"
+  },
+  "akm-002-field-study": {
+    "links": [
+      {
+        "label": "Kindle",
+        "url": "https://www.amazon.com/dp/B0GRX5SQ81"
+      }
+    ],
+    "ebook_release_date": null,
+    "offer": {
+      "EUR": 2.99,
+      "GBP": 1.99,
+      "USD": 2.99
+    },
+    "offer_start": "2026-12-11",
+    "offer_end": "2027-01-03"
+  },
+  "akm-003-base-notes": {
+    "links": [
+      {
+        "label": "Kindle",
+        "url": "https://www.amazon.com/dp/B0GX3BQDJN"
+      }
+    ],
+    "ebook_release_date": null,
+    "offer": {
+      "EUR": 2.99,
+      "GBP": 1.99,
+      "USD": 2.99
+    },
+    "offer_start": "2026-12-11",
+    "offer_end": "2027-01-03"
+  },
+  "hailey-boone-001-mud-season": {
+    "links": [
+      {
+        "label": "Kindle",
+        "url": "https://www.amazon.com/dp/B0GXS6NXW7"
+      }
+    ],
+    "ebook_release_date": null,
+    "offer": {
+      "EUR": 0.99,
+      "GBP": 0.99,
+      "USD": 0.99
+    },
+    "offer_start": "2026-12-11",
+    "offer_end": "2027-01-03"
+  },
+  "hailey-boone-002-heat-wave": {
+    "links": [
+      {
+        "label": "Kindle",
+        "url": "https://www.amazon.com/dp/B0GX2XCYX5"
+      }
+    ],
+    "ebook_release_date": null,
+    "offer": {
+      "EUR": 2.99,
+      "GBP": 1.99,
+      "USD": 2.99
+    },
+    "offer_start": "2026-12-11",
+    "offer_end": "2027-01-03"
+  },
+  "hailey-boone-003-bar-fight": {
+    "links": [
+      {
+        "label": "Kindle",
+        "url": "https://www.amazon.com/dp/B0GX2VK3PN"
+      }
+    ],
+    "ebook_release_date": null,
+    "offer": {
+      "EUR": 2.99,
+      "GBP": 1.99,
+      "USD": 2.99
+    },
+    "offer_start": "2026-12-11",
+    "offer_end": "2027-01-03"
+  },
+  "hailey-boone-004-cold-snap": {
+    "links": [
+      {
+        "label": "Kindle",
+        "url": "https://www.amazon.com/dp/B0H1NXKKMQ"
+      }
+    ],
+    "ebook_release_date": null,
+    "offer": {
+      "EUR": 2.99,
+      "GBP": 1.99,
+      "USD": 2.99
+    },
+    "offer_start": "2026-12-11",
+    "offer_end": "2027-01-03"
+  },
+  "hailey-boone-005-dry-spell": {
+    "links": [
+      {
+        "label": "Kindle",
+        "url": "https://www.amazon.com/dp/B0HS941CRT"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/books/details?id=PeU8EgAAQBAJ"
+      }
+    ],
+    "ebook_release_date": null,
+    "offer": {
+      "EUR": 2.99,
+      "GBP": 1.99,
+      "USD": 2.99
+    },
+    "offer_start": "2026-12-11",
+    "offer_end": "2027-01-03"
+  },
+  "casey-blake-001-wrong-side-of-the-ice": {
+    "links": [
+      {
+        "label": "Kindle",
+        "url": "https://www.amazon.com/dp/B0H1P39KXR"
+      }
+    ],
+    "ebook_release_date": null,
+    "offer": {
+      "EUR": 0.99,
+      "GBP": 0.99,
+      "USD": 0.99
+    },
+    "offer_start": "2026-12-11",
+    "offer_end": "2027-01-03"
+  },
+  "casey-blake-002-extra-time": {
+    "links": [
+      {
+        "label": "Kindle",
+        "url": "https://www.amazon.com/dp/B0GX312JZD"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/books/details?id=juw8EgAAQBAJ"
+      }
+    ],
+    "ebook_release_date": null,
+    "offer": {
+      "EUR": 2.99,
+      "GBP": 1.99,
+      "USD": 2.99
+    },
+    "offer_start": "2026-12-11",
+    "offer_end": "2027-01-03"
+  },
+  "akm-004-second-service": {
+    "links": [
+      {
+        "label": "Kindle",
+        "url": "https://www.amazon.com/dp/B0GXCNSTFX"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/books/details?id=AO08EgAAQBAJ"
+      }
+    ],
+    "ebook_release_date": null,
+    "offer": {
+      "EUR": 2.99,
+      "GBP": 1.99,
+      "USD": 2.99
+    },
+    "offer_start": "2026-12-11",
+    "offer_end": "2027-01-03"
+  },
+  "hailey-boone-006-snow-line": {
+    "links": [
+      {
+        "label": "Kindle preorder",
+        "url": "https://www.amazon.com/dp/B0HVMNB68G"
+      },
+      {
+        "label": "Google Play preorder",
+        "url": "https://play.google.com/store/books/details?id=pu08EgAAQBAJ"
+      }
+    ],
+    "ebook_release_date": "2026-12-15",
+    "offer": {
+      "EUR": 2.99,
+      "GBP": 1.99,
+      "USD": 2.99
+    },
+    "offer_start": "2026-12-15",
+    "offer_end": "2027-01-03"
+  },
+  "casey-blake-003-odd-numbers": {
+    "links": [
+      {
+        "label": "Kindle preorder",
+        "url": "https://www.amazon.com/dp/B0HVMVWJVJ"
+      },
+      {
+        "label": "Google Play preorder",
+        "url": "https://play.google.com/store/books/details?id=Je48EgAAQBAJ"
+      }
+    ],
+    "ebook_release_date": "2026-12-16",
+    "offer": {
+      "EUR": 2.99,
+      "GBP": 1.99,
+      "USD": 2.99
+    },
+    "offer_start": "2026-12-16",
+    "offer_end": "2027-01-03"
+  }
+}

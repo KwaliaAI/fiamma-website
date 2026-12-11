@@ -30,6 +30,10 @@ export function ReaderPage() {
 
   useEffect(() => {
     getBookBySlug(slug).then(async (resolvedBook) => {
+      if (resolvedBook?.reader_available === false) {
+        navigate(`/books/${resolvedBook.slug}`, { replace: true })
+        return
+      }
       setBook(resolvedBook)
       if (!resolvedBook) return
 
@@ -43,7 +47,7 @@ export function ReaderPage() {
         setOtherBooks(books.filter((candidate) => candidate.slug !== slug))
       })
     })
-  }, [slug])
+  }, [navigate, slug])
 
   const chapterNumber = Number.parseInt(chapter, 10)
   const safeChapter = Number.isNaN(chapterNumber) || chapterNumber < 1 ? 1 : chapterNumber

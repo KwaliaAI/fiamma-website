@@ -63,6 +63,16 @@ const IMPRINT_META: Record<string, PageMeta> = {
 }
 
 const LOCAL_BOOK_META: Record<string, BookMeta> = {
+  'snow-line': {
+    title: "Snow Line | Fiamma Books",
+    description: "Sadie Farrell left Abel Thorsen twelve years ago without a word. Now she's the cattle inspector, and no calf of his gets on a truck until she signs for it.",
+    image: "/assets/covers/snow-line.jpg",
+  },
+  'odd-numbers': {
+    title: "Odd Numbers | Fiamma Books",
+    description: "Callie Brandt counts everything. Last February, forty lengths into the mile at the conference championship, she saw her dad watching and stopped dead, hanging on to the lane rope in front of everybody. She has two months to swim the whole mile and win it. On her first morning back her coach moves her into the men's lane, behind Wes Dunmore. That afternoon her ceiling caves in. By the next night she's living in the men's swim house, in the room next to his. Wes is six-four and answers in one word.",
+    image: "/assets/covers/odd-numbers.jpg",
+  },
   'dry-spell': {
     title: 'Dry Spell | Fiamma Books',
     description: 'Two good contracts. One barn.',

@@ -18,6 +18,8 @@ export type FiammaBook = {
   buy_url_audio: string | null
   series_order: number | null
   visible: boolean
+  // Retail listings can precede complimentary-reader publication.
+  reader_available?: boolean
   created_at: string
   updated_at?: string
 }

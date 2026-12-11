@@ -132,4 +132,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url><loc>https://fiammabooks.com/books/snow-line</loc></url>
+  <url><loc>https://fiammabooks.com/books/odd-numbers</loc></url>
 </urlset>
