@@ -111,6 +111,13 @@ async function main() {
       }
     })
 
+    if (manifest.source === 'supabase') {
+      if (!manifest.chapters.every((chapter) => /^[a-f0-9]{64}$/.test(chapter.sha256))) {
+        markProblem(problems, folder.name + ': missing chapter digest')
+      }
+      continue // check_reader_db_contract verifies the live text instead of static files
+    }
+
     for (const chapter of manifest.chapters) {
       if (!chapter.path || typeof chapter.path !== 'string') {
         markProblem(problems, `${folder.name}: chapter ${chapter.chapter_number} missing path`)

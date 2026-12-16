@@ -20,6 +20,7 @@ export type FiammaBook = {
   visible: boolean
   // Retail listings can precede complimentary-reader publication.
   reader_available?: boolean
+  reader_chapters?: number
   created_at: string
   updated_at?: string
 }

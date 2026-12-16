@@ -1,5 +1,6 @@
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
+import { createHash } from 'node:crypto'
 
 const rootDir = process.cwd()
 const localFiammaBooksPath = path.join(rootDir, 'src', 'lib', 'localFiammaBooks.ts')
@@ -28,7 +29,8 @@ async function loadVisibleBooks() {
     const slugMatch = block.match(/slug:\s*['"]([^'"]+)['"]/)
     const visibleMatch = block.match(/visible:\s*(true|false)/)
     if (titleMatch && slugMatch && visibleMatch?.[1] === 'true' && !/reader_available:\s*false/.test(block)) {
-      visibleBooks.push({ title_id: titleMatch[1], slug: slugMatch[1] })
+      const chapterCount = Number(block.match(/reader_chapters:\s*(\d+)/)?.[1] ?? 0)
+      visibleBooks.push({ title_id: titleMatch[1], slug: slugMatch[1], chapterCount })
     }
   }
 
@@ -136,6 +138,26 @@ async function main() {
         `${localBook.title_id}: visible in localFiammaBooks.ts but missing from live public.fiamma_books; reader unlocks will fail with FK error 23503`,
       )
       continue
+    }
+    if (localBook.chapterCount) {
+      const id = localBook.title_id
+      const manifest = JSON.parse(await fs.readFile(path.join(rootDir, 'public/data/reader', id, 'manifest.json'), 'utf8'))
+      const retail = JSON.parse(await fs.readFile(path.join(rootDir, 'src/data/retail.json'), 'utf8'))
+      if (manifest.source !== 'supabase' || manifest.chapters.length !== localBook.chapterCount ||
+          !manifest.releaseDate || manifest.releaseDate !== retail[id]?.ebook_release_date) {
+        problems.push(id + ': database manifest disagrees with catalogue')
+        continue
+      }
+      const url = new URL('/rest/v1/fiamma_chapters', config.supabaseUrl)
+      url.search = new URLSearchParams({ book_id: 'eq.' + id, select: 'chapter_number,content_md', order: 'chapter_number' })
+      const response = await fetch(url, { headers: { apikey: config.anonKey, Authorization: 'Bearer ' + config.anonKey } })
+      if (!response.ok) throw new Error(id + ': chapter read failed ' + response.status)
+      const rows = await response.json()
+      const expected = new Date().toISOString().slice(0, 10) < manifest.releaseDate ? [] : manifest.chapters
+      if (rows.length !== expected.length || rows.some((row, i) =>
+        row.chapter_number !== i + 1 || createHash('sha256').update(row.content_md).digest('hex') !== expected[i].sha256)) {
+        problems.push(id + ': early, missing or changed chapters')
+      }
     }
     if (liveBook.slug !== localBook.slug) {
       problems.push(`${localBook.title_id}: live slug ${liveBook.slug} does not match local slug ${localBook.slug}`)

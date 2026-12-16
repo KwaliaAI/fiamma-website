@@ -63,6 +63,11 @@ const IMPRINT_META: Record<string, PageMeta> = {
 }
 
 const LOCAL_BOOK_META: Record<string, BookMeta> = {
+  'hard-launch': {
+    title: "Hard Launch | Fiamma Books",
+    description: "No falling for me. Noted.",
+    image: "/assets/covers/hard-launch.jpg",
+  },
   'snow-line': {
     title: "Snow Line | Fiamma Books",
     description: "Sadie Farrell left Abel Thorsen twelve years ago without a word. Now she's the cattle inspector, and no calf of his gets on a truck until she signs for it.",

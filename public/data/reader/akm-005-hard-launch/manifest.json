@@ -1,0 +1,109 @@
+{
+  "bookId": "akm-005-hard-launch",
+  "generatedAt": "2026-12-16T07:17:00Z",
+  "source": "supabase",
+  "manuscriptSha256": "a5666e18d086f1422801b133154bccceba691432e7798be6b8125c3e27178064",
+  "releaseDate": "2026-12-18",
+  "chapters": [
+    {
+      "chapter_number": 1,
+      "sha256": "ed6b1a9c684fed0eacbd9d2b3f46ef4545a48696355a91c095bf78f51cf92ade"
+    },
+    {
+      "chapter_number": 2,
+      "sha256": "a7f06808fd3cffb93d6cf7c5fd776b1c2788bcc03e8cd677caa4d85b70815b0f"
+    },
+    {
+      "chapter_number": 3,
+      "sha256": "7e3c7a3e9130fb67fa9aeb820d33349273bade548612625f6d26b94fe0ef61fd"
+    },
+    {
+      "chapter_number": 4,
+      "sha256": "f796bedc5df67be325217d5e471427c7b31caf4b3e486e5f279ecb63bd7ea839"
+    },
+    {
+      "chapter_number": 5,
+      "sha256": "2e474288280d4e45649dd42cc8814442ddb5b4603af6157fb480b8e29469e351"
+    },
+    {
+      "chapter_number": 6,
+      "sha256": "eed76c9e34fcf67ec19dea34737b0ccc300b0fc3fe3479c0d610c2ae521393b9"
+    },
+    {
+      "chapter_number": 7,
+      "sha256": "88d5fef8db13eb3bacddab938557eab6d424b3466784c21007a3b8d50334b22a"
+    },
+    {
+      "chapter_number": 8,
+      "sha256": "93d1fa48497bf24cfb53b35589141a86bbc6aa41ac278a24bcafa157c3729e22"
+    },
+    {
+      "chapter_number": 9,
+      "sha256": "77d03a036261796126bb07a7cea9bfc1bafcf97984dc248306cfd0952f75ff74"
+    },
+    {
+      "chapter_number": 10,
+      "sha256": "3953b0aac66b3ceffde9f37f3f8b169e040f4abf9b96772d8befea844e7e2075"
+    },
+    {
+      "chapter_number": 11,
+      "sha256": "61b5a959d6901917c053bd4acb9511a8358175b0f8474fb790a9fa1c04a4030d"
+    },
+    {
+      "chapter_number": 12,
+      "sha256": "fd3cd59536ffcce012722d5a09b6842ff13e73e76e994572c6f88aa342624974"
+    },
+    {
+      "chapter_number": 13,
+      "sha256": "4df438dcb6ea9d36695e732298e5f2b9270b25d0ed421c68fa6b5cdfdb4a3753"
+    },
+    {
+      "chapter_number": 14,
+      "sha256": "3dadf7cff99b931154683056a9e6f4c136bbec5649c8fee05269720c3d93a8a8"
+    },
+    {
+      "chapter_number": 15,
+      "sha256": "42eb055e88533a5131a5a04ce0e9475b5767ff6c77a05c6f83f64dd8777055bc"
+    },
+    {
+      "chapter_number": 16,
+      "sha256": "1cf8be9188b6fce5e5687082208dab7839c01fa1504950ce3c519a1a7ddcdf17"
+    },
+    {
+      "chapter_number": 17,
+      "sha256": "41050fc37741fc6fca64d385ccfec58dad10bfad81065c9ad2c05f40f4ffd540"
+    },
+    {
+      "chapter_number": 18,
+      "sha256": "cbb0a60cfe0a20b09351966e282c22354bb627c4cf929c9a570c0889fb57bc0a"
+    },
+    {
+      "chapter_number": 19,
+      "sha256": "92f006005024832e96e2d92dd17931c839edb4897669147d33a4f3c7c633f962"
+    },
+    {
+      "chapter_number": 20,
+      "sha256": "13962f5556befdc2fed36bce089c69bfc3a31f2b38772b87bcfde47f2e7e1ed2"
+    },
+    {
+      "chapter_number": 21,
+      "sha256": "f4269a4f978f10777b1809b9d30500f17e21d8f024470a286fa65fdcb0409015"
+    },
+    {
+      "chapter_number": 22,
+      "sha256": "367029c27c21b14464d6d946e86fca685cc98481bd6a8f395dba14984fbc3f7c"
+    },
+    {
+      "chapter_number": 23,
+      "sha256": "284b7f291e293fc041001ddafa6e5ee82b128ca93479db32bfab6d35b342ef8b"
+    },
+    {
+      "chapter_number": 24,
+      "sha256": "0b722425b9ef9ae4ab7d5bbb9ea87dfed9ec711ed76b17ea7e251e2b67845489"
+    },
+    {
+      "chapter_number": 25,
+      "sha256": "598a92869bfc2cfcaa9f27d621117266da35384bd05ca67329a5b48202f4a102"
+    }
+  ]
+}

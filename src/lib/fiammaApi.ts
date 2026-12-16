@@ -1,6 +1,7 @@
 import type { FiammaBook, FiammaChapter } from '@/types/fiamma'
 import { getBookImprint, getBookImprintId } from '@/lib/fiammaBrand'
 import { normalizeHeteronymName } from '@/lib/heteronyms'
+import retailData from '@/data/retail.json'
 import { localFiammaBooks } from '@/lib/localFiammaBooks'
 import { appBaseUrl, supabase } from '@/lib/supabase'
 
@@ -100,7 +101,10 @@ type ChapterOverrideManifest = {
   }>
 }
 
-const fallbackBooks = localFiammaBooks.length > 0 ? localFiammaBooks : placeholderBooks
+// A catalogue fallback cannot confirm that a database-only reader is ready.
+const fallbackBooks = localFiammaBooks.length > 0
+  ? localFiammaBooks.map((book) => book.reader_chapters ? { ...book, reader_available: false } : book)
+  : placeholderBooks
 
 function getFallbackBookBySlug(slug: string): FiammaBook | null {
   return fallbackBooks.find((book) => book.slug === slug) ?? null
@@ -133,9 +137,14 @@ function mergeVisibleBookSources(remoteBooks: FiammaBook[]): FiammaBook[] {
   })
 }
 
-function withBookNormalizations(book: FiammaBook): FiammaBook {
+function withBookNormalizations(book: FiammaBook & { fiamma_chapters?: { count: number }[] }): FiammaBook {
   const localBook = localFiammaBooks.find((candidate) => candidate.title_id === book.title_id)
   if (localBook?.reader_available === false) book = { ...book, reader_available: false }
+  if (localBook?.reader_chapters) {
+    const release = retailData[book.title_id as keyof typeof retailData]?.ebook_release_date
+    const ready = book.fiamma_chapters?.[0]?.count === localBook.reader_chapters
+    book = { ...book, reader_available: ready && !!release && new Date().toISOString().slice(0, 10) >= release }
+  }
   const normalizedHeteronym = normalizeHeteronymName(book.heteronym)
   const normalizedBook =
     normalizedHeteronym === book.heteronym ? book : { ...book, heteronym: normalizedHeteronym }
@@ -196,7 +205,7 @@ async function fetchVisibleBooks(): Promise<FiammaBook[]> {
 
   const { data, error } = await supabase
     .from('fiamma_books')
-    .select('*')
+    .select('*,fiamma_chapters(count)')
     .eq('visible', true)
     .order('series_order', { ascending: true, nullsFirst: false })
     .order('created_at', { ascending: true })
@@ -236,7 +245,7 @@ export async function getBookBySlug(slug: string): Promise<FiammaBook | null> {
   if (!supabase) return fallbackMatch
 
   try {
-    const { data, error } = await supabase.from('fiamma_books').select('*').eq('slug', slug).maybeSingle()
+    const { data, error } = await supabase.from('fiamma_books').select('*,fiamma_chapters(count)').eq('slug', slug).maybeSingle()
     if (error) throw error
     const book = (data as FiammaBook | null) ?? fallbackMatch
     return book ? withBookNormalizations(book) : null
@@ -250,7 +259,8 @@ export async function getBookBySlug(slug: string): Promise<FiammaBook | null> {
 }
 
 export async function getChaptersByBookId(bookId: string): Promise<FiammaChapter[]> {
-  const override = await fetchChapterOverride(bookId)
+  const databaseOnly = localFiammaBooks.some((book) => book.title_id === bookId && book.reader_chapters)
+  const override = databaseOnly ? null : await fetchChapterOverride(bookId)
   if (override) return override
 
   if (!supabase) return []
