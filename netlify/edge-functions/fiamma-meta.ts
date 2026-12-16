@@ -65,7 +65,7 @@ const IMPRINT_META: Record<string, PageMeta> = {
 const LOCAL_BOOK_META: Record<string, BookMeta> = {
   'hard-launch': {
     title: "Hard Launch | Fiamma Books",
-    description: "No falling for me. Noted.",
+    description: "Mara Castellanos runs product at Holler, a loud sex toy company in an Oakland warehouse.",
     image: "/assets/covers/hard-launch.jpg",
   },
   'snow-line': {
@@ -80,7 +80,7 @@ const LOCAL_BOOK_META: Record<string, BookMeta> = {
   },
   'dry-spell': {
     title: 'Dry Spell | Fiamma Books',
-    description: 'Two good contracts. One barn.',
+    description: "Lena Mercer has a hundred and forty wedding guests coming to a barn in Montana, and there's hay machinery parked on the dance floor.",
     image: '/assets/covers/dry-spell.jpg',
   },
   'terms-and-conditions': {
@@ -161,6 +161,8 @@ function updateTag(html: string, matcher: RegExp, replacement: string): string {
 
 async function getBookMeta(slug: string): Promise<BookMeta | null> {
   const localMeta = LOCAL_BOOK_META[slug] ?? null
+  // These two cards run long for sharing previews. Keep their first sentence.
+  if (slug === 'hard-launch' || slug === 'dry-spell') return localMeta
   const supabaseUrl = Deno.env.get('VITE_SUPABASE_URL') ?? Deno.env.get('SUPABASE_URL')
   const supabaseAnonKey = Deno.env.get('VITE_SUPABASE_ANON_KEY') ?? Deno.env.get('SUPABASE_ANON_KEY')
   if (!supabaseUrl || !supabaseAnonKey) return localMeta
