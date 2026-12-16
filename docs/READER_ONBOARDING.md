@@ -42,7 +42,7 @@ Do not say the first book is free unless the entitlement rule changes everywhere
 - book metadata in the canonical catalog source
 - cover art
 - reader manifest at `public/data/reader/<book-id>/manifest.json`
-- chapter files referenced by the manifest
+- chapter files referenced by the manifest, or a Supabase manifest with the release date and SHA-256 of each chapter body
 - if the title is meant to be readable, a routable `/read/:slug` path
 - if the title is meant to be resumable, saved progress must persist in Supabase
 
@@ -64,6 +64,8 @@ Run the local contract check before release:
 npm run reader:onboarding:check
 npm run reader:db:check
 ```
+
+For database-only titles, set `reader_chapters` to the complete count and use the ebook release date in retail.json. The reader stays closed until that UTC date and a matching live count. The chapter table is publicly readable. Keep all prose out of it before release. The database check expects zero rows before release and verifies every chapter digest from release day onward.
 
 The onboarding check verifies the reader-manifest tree for completeness and obvious drift.
 

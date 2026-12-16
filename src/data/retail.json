@@ -210,11 +210,11 @@
   "casey-blake-003-odd-numbers": {
     "links": [
       {
-        "label": "Kindle preorder",
+        "label": "Kindle",
         "url": "https://www.amazon.com/dp/B0HVMVWJVJ"
       },
       {
-        "label": "Google Play preorder",
+        "label": "Google Play",
         "url": "https://play.google.com/store/books/details?id=Je48EgAAQBAJ"
       }
     ],
@@ -226,5 +226,14 @@
     },
     "offer_start": "2026-12-16",
     "offer_end": "2027-01-03"
+  },
+  "akm-005-hard-launch": {
+    "links": [
+      {
+        "label": "Google Play preorder",
+        "url": "https://play.google.com/store/books/details?id=zvU8EgAAQBAJ"
+      }
+    ],
+    "ebook_release_date": "2026-12-18"
   }
 }

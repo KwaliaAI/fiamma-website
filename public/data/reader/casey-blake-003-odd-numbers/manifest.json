@@ -1,0 +1,121 @@
+{
+  "bookId": "casey-blake-003-odd-numbers",
+  "generatedAt": "2026-12-16T07:17:00Z",
+  "source": "supabase",
+  "manuscriptSha256": "8ff59363ea7a0172150c5b0f69da00e1e193d7c4cbbdb56bb3defbf5cef4587c",
+  "releaseDate": "2026-12-16",
+  "chapters": [
+    {
+      "chapter_number": 1,
+      "sha256": "6ee206e8b3bdeeb58c56a5cc42260613caa8ded381f7ca41068dda629fe184d7"
+    },
+    {
+      "chapter_number": 2,
+      "sha256": "fec0be9c3422237ced08ade064718e91793287f230af7cd6985f81fba75ee27e"
+    },
+    {
+      "chapter_number": 3,
+      "sha256": "211ed99a0a9e0cfc30dddc45bc42b02c48b3204a771bba1b85569a1a3ddce101"
+    },
+    {
+      "chapter_number": 4,
+      "sha256": "ac29b5003495181c45e33ef4073abf6bbd4f29fea6fd5e5a8565854103ab972d"
+    },
+    {
+      "chapter_number": 5,
+      "sha256": "b9b5c2cfbc851517e8b87cdc2056fcda86aa9daad970a2f0769ae5853f71e227"
+    },
+    {
+      "chapter_number": 6,
+      "sha256": "b98ce148b894ede2989c73dd0e35e14b31ca3d1389791be50ef1f3a433bc9c69"
+    },
+    {
+      "chapter_number": 7,
+      "sha256": "79926c74701672aaa6bba1c8351846146d2e38284a0f0ec74db4a5938ac464dc"
+    },
+    {
+      "chapter_number": 8,
+      "sha256": "8f820ca8974c4751dd805930add39efc7dcd8714f64f0fc37dd2f74e5061b65f"
+    },
+    {
+      "chapter_number": 9,
+      "sha256": "54409ffc2845e4b49bcca2dae04f829daa43eb177bfedf50b115beab6851dc07"
+    },
+    {
+      "chapter_number": 10,
+      "sha256": "fc2b4fcc06aa27adcf7b410808b9ad46c653d7ddf7f518bc775d679594adc9d6"
+    },
+    {
+      "chapter_number": 11,
+      "sha256": "9f7f485ea3b4d3fd227b726b38438e3c773ef478f64533c24df009dccd309a7e"
+    },
+    {
+      "chapter_number": 12,
+      "sha256": "aac43f5a71850da72d33d9f66e0fe4a9f763850f47d859e7094397288d62378d"
+    },
+    {
+      "chapter_number": 13,
+      "sha256": "51d42ac0758c3ec042af9dc5a2693ec5c2e75006e07ca526aedc7958fc6df1a5"
+    },
+    {
+      "chapter_number": 14,
+      "sha256": "62b046484a830e4be62d3c06d90d5b9bdcc66dae3524765f1a67c1ac02f3b2eb"
+    },
+    {
+      "chapter_number": 15,
+      "sha256": "b98937bbed2574c5d4f0b0c25f4dadbfcfa35658a8216c71d296e4e30e99daab"
+    },
+    {
+      "chapter_number": 16,
+      "sha256": "7c50d3130358e71a8facab032896530400aa4b98d91115536340fd36321e257c"
+    },
+    {
+      "chapter_number": 17,
+      "sha256": "34bd9da607712650d0b963ddf081b38101b4273cc2cd396efb8e9d2ce0007e0f"
+    },
+    {
+      "chapter_number": 18,
+      "sha256": "05cf49df91f3e5000e9f91e044894e276c648e62e132664af7f08d8fe037c502"
+    },
+    {
+      "chapter_number": 19,
+      "sha256": "2d563d0033c6383d4cf44afe5698df893d04aa5390999c6266c986ef9608b2a7"
+    },
+    {
+      "chapter_number": 20,
+      "sha256": "50dc0f04bd760f8a99607f107993f2f63a8f37722ebcc7879af5d0fdd2a47c5e"
+    },
+    {
+      "chapter_number": 21,
+      "sha256": "56ae583d67b87bb02ee7529b270101cbcbc98a00697f492214bb212c4d931478"
+    },
+    {
+      "chapter_number": 22,
+      "sha256": "6b842f86b1878016eb4b5a04c6a7c5083f339c6e8f21480e10b1eac2a238d32e"
+    },
+    {
+      "chapter_number": 23,
+      "sha256": "d24c950f70f1086a27f61557c9567e30824cd299c9db08c12adaba54414a294c"
+    },
+    {
+      "chapter_number": 24,
+      "sha256": "8c8bfec448eed8f4b61d545f8f03b8b1938918433475d2df20446dbf720f0975"
+    },
+    {
+      "chapter_number": 25,
+      "sha256": "0bdb3b1909e10cf29d551d847c6ac37fee248de2b4e7cc581616a8215a7273ab"
+    },
+    {
+      "chapter_number": 26,
+      "sha256": "4d8ed4ab27cdcb5787848ac93ea9198b6410767b5d6236b119c34bb0afda7627"
+    },
+    {
+      "chapter_number": 27,
+      "sha256": "5fc87a4fdbd020af072380e8ee24f9e6c7e6c3c4572249e6df3fe55a21263549"
+    },
+    {
+      "chapter_number": 28,
+      "sha256": "4c5345f9dcb267dc935acd62d3d92fcaafe11261f64e6e13ae429b2a83c220d3"
+    }
+  ]
+}

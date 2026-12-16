@@ -79,9 +79,9 @@ export function BookPage() {
   const retail = book ? (retailData as Record<string, {
     links: Array<{ label: string; url: string }>
     ebook_release_date: string | null
-    offer: { GBP: number; EUR: number; USD: number }
-    offer_start: string
-    offer_end: string
+    offer?: { GBP: number; EUR: number; USD: number }
+    offer_start?: string
+    offer_end?: string
   }>)[book.title_id] : undefined
 
   if (!book) {
@@ -192,7 +192,7 @@ export function BookPage() {
                 </a>
               ) : null}
             </div>
-            {retail && new Date().toISOString().slice(0, 10) <= retail.offer_end ? (
+            {retail?.offer && retail.offer_start && retail.offer_end && new Date().toISOString().slice(0, 10) <= retail.offer_end ? (
               <p className="mt-4 text-sm text-gray-600">
                 Scheduled ebook offer: £{retail.offer.GBP.toFixed(2)} / €{retail.offer.EUR.toFixed(2)} / ${retail.offer.USD.toFixed(2)}. {retail.offer_start}–{retail.offer_end}. Check the store for its current local price.
               </p>
