@@ -230,6 +230,10 @@
   "akm-005-hard-launch": {
     "links": [
       {
+        "label": "Kindle preorder",
+        "url": "https://www.amazon.com/dp/B0HVPZLV88"
+      },
+      {
         "label": "Google Play preorder",
         "url": "https://play.google.com/store/books/details?id=zvU8EgAAQBAJ"
       }
