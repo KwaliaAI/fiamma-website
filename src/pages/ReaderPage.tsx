@@ -9,6 +9,7 @@ import {
   saveReaderProgress,
   upsertBookUnlock,
 } from '@/lib/fiammaApi'
+import retailData from '@/data/retail.json'
 import { getPosition, savePosition } from '@/lib/readerGate'
 import type { FiammaBook, FiammaChapter } from '@/types/fiamma'
 
@@ -48,6 +49,10 @@ export function ReaderPage() {
       })
     })
   }, [navigate, slug])
+
+  const ebookUrl = book && ['dry-spell', 'hard-launch', 'snow-line', 'odd-numbers'].includes(book.slug)
+    ? retailData[book.title_id as keyof typeof retailData]?.links.find(link => link.label.startsWith('Kindle'))?.url ?? book.buy_url_ebook
+    : book?.buy_url_ebook
 
   const chapterNumber = Number.parseInt(chapter, 10)
   const safeChapter = Number.isNaN(chapterNumber) || chapterNumber < 1 ? 1 : chapterNumber
@@ -143,9 +148,9 @@ export function ReaderPage() {
                 Amazon PB
               </a>
             ) : null}
-            {book.buy_url_ebook ? (
+            {ebookUrl ? (
               <a
-                href={book.buy_url_ebook}
+                href={ebookUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="rounded-full bg-fiamma-coral px-5 py-2 text-sm font-semibold text-white hover:bg-fiamma-dark"
