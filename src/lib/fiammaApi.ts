@@ -139,6 +139,10 @@ function mergeVisibleBookSources(remoteBooks: FiammaBook[]): FiammaBook[] {
 
 function withBookNormalizations(book: FiammaBook & { fiamma_chapters?: { count: number }[] }): FiammaBook {
   const localBook = localFiammaBooks.find((candidate) => candidate.title_id === book.title_id)
+  // The remote catalogue can still return the removed paperbacks.
+  if (book.buy_url_amazon && /\/dp\/(199601403X|1996014188|1996014196|199601420X)(?:[/?#]|$)/.test(book.buy_url_amazon)) {
+    book = { ...book, buy_url_amazon: null }
+  }
   if (localBook?.reader_available === false) book = { ...book, reader_available: false }
   if (localBook?.reader_chapters) {
     const release = retailData[book.title_id as keyof typeof retailData]?.ebook_release_date
